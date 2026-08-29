@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Dolly! 🎉❤️</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Poppins:wght@400;500;600;700&family=Sacramento&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Background Music -->
+    <audio id="bgMusic" loop>
+        <source src="music.mp3" type="audio/mpeg">
+    </audio>
+
+    <div class="container">
+        <!-- PAGE 0: Passcode Lock Screen -->
+        <div class="screen active" id="screen0">
+            <div class="toy-sticker floating">
+                <svg viewBox="0 0 100 100" class="teddy-svg">
+                    <circle cx="30" cy="25" r="12" fill="#d4a373"/>
+                    <circle cx="70" cy="25" r="12" fill="#d4a373"/>
+                    <circle cx="30" cy="25" r="6" fill="#f4a261"/>
+                    <circle cx="70" cy="25" r="6" fill="#f4a261"/>
+                    <circle cx="50" cy="50" r="30" fill="#e9c46a"/>
+                    <circle cx="40" cy="45" r="3" fill="#264653"/>
+                    <circle cx="60" cy="45" r="3" fill="#264653"/>
+                    <ellipse cx="50" cy="52" rx="5" ry="3" fill="#264653"/>
+                    <path d="M 40 70 L 60 70 M 55 65 L 55 75" stroke="#ffb703" stroke-width="4" stroke-linecap="round"/>
+                </svg>
+            </div>
+
+            <h1 class="passcode-title">Enter Secret Passcode 🔐</h1>
+            
+            <div class="code-dots-container">
+                <div class="dot" id="dot0"></div>
+                <div class="dot" id="dot1"></div>
+                <div class="dot" id="dot2"></div>
+                <div class="dot" id="dot3"></div>
+            </div>
+
+            <div class="keypad">
+                <button class="key" onclick="pressKey('1', event)">1</button>
+                <button class="key" onclick="pressKey('2', event)">2</button>
+                <button class="key" onclick="pressKey('3', event)">3</button>
+                <button class="key" onclick="pressKey('4', event)">4</button>
+                <button class="key" onclick="pressKey('5', event)">5</button>
+                <button class="key" onclick="pressKey('6', event)">6</button>
+                <button class="key" onclick="pressKey('7', event)">7</button>
+                <button class="key" onclick="pressKey('8', event)">8</button>
+                <button class="key" onclick="pressKey('9', event)">9</button>
+                <button class="key special-key" onclick="pressKey('*', event)">*</button>
+                <button class="key" onclick="pressKey('0', event)">0</button>
+                <button class="key special-key" onclick="pressKey('#', event)">#</button>
+            </div>
+
+            <button class="btn unlock-btn" onclick="submitPasscode(event)">UNLOCK 🔓</button>
+            <p class="error-msg" id="errorMsg">Wrong Passcode! Try Again 🥺</p>
+        </div>
+
+        <!-- PAGE 1: Birthday Welcome Screen -->
+        <div class="screen" id="screen1">
+            <div class="toy-sticker couple-bounce">
+                <svg viewBox="0 0 120 100" class="teddy-svg-large">
+                    <circle cx="35" cy="30" r="10" fill="#f4acb7"/>
+                    <circle cx="50" cy="55" r="22" fill="#ffcad4"/>
+                    <circle cx="42" cy="50" r="2.5" fill="#540b0e"/>
+                    <circle cx="85" cy="30" r="10" fill="#b07d62"/>
+                    <circle cx="70" cy="55" r="22" fill="#d69f7e"/>
+                    <circle cx="78" cy="50" r="2.5" fill="#540b0e"/>
+                    <path d="M 60 40 Q 50 25 60 20 Q 70 25 60 40 Z" fill="#e63946" class="heart-pulse"/>
+                </svg>
+            </div>
+
+            <h1>Happy Birthday Dolly! 🎂🎉</h1>
+            <p class="subtitle">I made something special for your birthday! Do you wanna see it?</p>
+            <button class="btn" onclick="runMeter(event)">YES! Let's Go 🥳✨</button>
+        </div>
+
+        <!-- PAGE 2: Cuteness & Birthday Love Meter -->
+        <div class="screen" id="screen2">
+            <div class="toy-sticker float-rotate">
+                <svg viewBox="0 0 100 100" class="teddy-svg">
+                    <circle cx="50" cy="45" r="25" fill="#f3a7d3"/>
+                    <circle cx="38" cy="28" r="9" fill="#f3a7d3"/>
+                    <circle cx="62" cy="28" r="9" fill="#f3a7d3"/>
+                    <circle cx="43" cy="42" r="3" fill="#333"/>
+                    <circle cx="57" cy="42" r="3" fill="#333"/>
+                    <rect x="35" y="60" width="30" height="25" rx="4" fill="#ff4d6d"/>
+                    <path d="M 50 60 L 50 85 M 35 72 L 65 72" stroke="#fff" stroke-width="3"/>
+                </svg>
+            </div>
+
+            <p class="subtitle">Calculating birthday cuteness level... 🎂⌛</p>
+            <div class="percentage" id="percentNum">0%</div>
+            <div class="meter-container">
+                <div class="progress-bar-bg">
+                    <div class="progress-bar-fill" id="progressFill"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- PAGE 3: 8-Year Journey & Heartfelt Points -->
+        <div class="screen" id="screen3">
+            <div class="sparkles">✨🎂🎉🎈✨</div>
+            <h1>8 Years Of Us 💖</h1>
+            <div class="card-list">
+                <div class="reveal-card" onclick="revealCard(this, '8 years with you, and I still fall for you every second 🥺✨', event)">🎁 Tap to Reveal</div>
+                <div class="reveal-card" onclick="revealCard(this, 'We understand each other so deeply without saying a word 🫂❤️', event)">🎁 Tap to Reveal</div>
+                <div class="reveal-card" onclick="revealCard(this, 'Without you, my life is like a song without a melody 🎶🤍', event)">🎁 Tap to Reveal</div>
+                <div class="reveal-card" onclick="revealCard(this, 'You are my world, Dolly—I can never live without you! 🧸💖', event)">🎁 Tap to Reveal</div>
+            </div>
+            <button class="see-more-btn" onclick="showScreen(4, event)">See Memories →</button>
+        </div>
+
+        <!-- PAGE 4: Photo Memories Stack -->
+        <div class="screen" id="screen4">
+            <h1>Moments Of Us 📸💖</h1>
+            <p class="subtitle">(Swipe the cards to see precious memories)</p>
+            <div class="photo-stack" id="photoDeck"></div>
+            <button class="btn" onclick="showScreen(5, event)">Next →</button>
+        </div>
+
+        <!-- PAGE 5: Birthday Letter -->
+        <div class="screen" id="screen5">
+            <h1 class="romantic-title">With All My Love 💌✨</h1>
+            
+            <div class="envelope-box" id="envelopeTouch" onclick="openLetter(event)">
+                <div class="glowing-ring"></div>
+                <svg class="envelope-svg" viewBox="0 0 100 80">
+                    <rect width="100" height="70" rx="8" fill="#f3a7d3"/>
+                    <path d="M 0 0 L 50 38 L 100 0" fill="#e780b8"/>
+                    <circle cx="50" cy="22" r="7" fill="#ff4d6d"/>
+                </svg>
+                <p class="subtitle" style="margin-top: 14px;">Tap to open your birthday letter 🎁</p>
+            </div>
+
+            <div class="letter-content" id="letterCard">
+                <svg class="mini-sticker" viewBox="0 0 80 50">
+                    <circle cx="25" cy="25" r="16" fill="#f4acb7"/>
+                    <circle cx="55" cy="25" r="16" fill="#b07d62"/>
+                    <path d="M 40 12 Q 35 5 40 0 Q 45 5 40 12 Z" fill="#ff4d6d"/>
+                </svg>
+                <div class="letter-text-wrapper">
+                    <p id="typedLetter"></p>
+                </div>
+                <div class="letter-footer">Happy Birthday My Love ❤️🎂</div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
